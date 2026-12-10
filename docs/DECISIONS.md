@@ -1,0 +1,13 @@
+# Decisions
+
+## 10 December 2026 · Docker-first engineering
+
+- **Owner decision.** Replace host-managed tooling with Docker Compose after inconsistent Node/npm versions, a host Arborist failure, and browser sandbox errors. Pin the published Debian Bookworm image digest with Node 24.24.0 and bundled npm 11.21.3. Keep the existing dependency candidates and Cloudflare production platform. Revisit the toolchain only on a verified compatibility or security issue and with owner approval.
+- **Keep dependencies in the image.** An explicit resolver produces a candidate lockfile. Ordinary images require that lockfile and `npm ci`. This avoids a persistent `node_modules` volume that can drift from the lockfile.
+- **Isolate browser verification.** Keep the Playwright-installed browser in its own build target. Tests run without external network access or the development D1 volume. Use non-root execution and retain Chromium sandboxing. After Docker 26.1.5 reported “No usable sandbox”, the owner approved a browser-only trial. The e2e service adds one rule for clone, setns and unshare to the tagged Moby default. All other services use Docker’s default. Retire the exception when the default supports sandboxed Chromium, and review the baseline on Engine upgrades. [Upstream profile, Apache 2.0](https://github.com/moby/moby/blob/v26.1.5/profiles/seccomp/default.json), [Playwright guidance](https://playwright.dev/docs/docker)
+
+## 10 December 2026 · Phase 01 foundation
+
+- **Keep the Phase 00 stack.** Use Kit 3 and adapter 9.1 with the Wrangler config. Use the adapter’s workerd-backed Vite preview for the built artifact. Adapter 10's `cloudflare.config.ts` workflow is an alternative if the pinned adapter fails and the owner approves a config change. The owner’s Docker run resolved the peer graph with strict peer checks.
+- **Use Better Auth's native D1 path.** Expose one session-read endpoint and one protected route. Each handler reads the Worker bindings and constructs auth for that request. Enable Node compatibility for Better Auth’s async context in both Worker environments. Real OAuth has its own gate. The first SQL draft follows the tagged core schema. The isolated integration suite is intended to generate the expected schema, compare it with the applied migration, and use Better Auth's test helpers to issue an actual session. Change the migration if the pinned generator disagrees. Consider an auth-only ORM only if native D1 fails and the owner approves it.
+- **Keep fixture state disposable.** The manual seed and reset use a dedicated local D1 state directory. Worker tests have separate ephemeral bindings and keep the signed session fixture in the test process. Revisit as a group when the app has real event and RSVP fixtures to exercise.

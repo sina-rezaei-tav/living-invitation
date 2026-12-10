@@ -1,0 +1,88 @@
+x-build: &build
+  context: .
+  args:
+    LOCAL_UID: ${LOCAL_UID:-1000}
+    LOCAL_GID: ${LOCAL_GID:-1000}
+
+x-runtime: &runtime
+  init: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-test: &test
+  <<: *runtime
+  network_mode: none
+  environment:
+    CI: 'true'
+  volumes:
+    - type: bind
+      source: ./artifacts
+      target: /workspace/artifacts
+      bind: { create_host_path: false }
+
+services:
+  lock:
+    <<: *runtime
+    profiles: [maintenance]
+    build:
+      <<: *build
+      target: resolver
+    command:
+      - sh
+      - -ec
+      - npm install --package-lock-only --ignore-scripts --strict-peer-deps --no-audit --no-fund && cp package-lock.json /out/package-lock.json
+    volumes:
+      - type: bind
+        source: ./artifacts
+        target: /out
+        bind: { create_host_path: false }
+
+  dev:
+    <<: *runtime
+    build:
+      <<: *build
+      target: project
+    command: [sh, -ec, 'npm run db:migrate:local && exec npm run dev']
+    ports: ['127.0.0.1:8787:8787']
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8787/').then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 15s
+    volumes:
+      - type: bind
+        source: ./src
+        target: /workspace/src
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./migrations
+        target: /workspace/migrations
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.dev.vars
+        target: /workspace/.dev.vars
+        read_only: true
+        bind: { create_host_path: false }
+      - dev-d1:/workspace/.wrangler
+
+  verify:
+    <<: *test
+    build:
+      <<: *build
+      target: project
+    command: [npm, run, verify]
+
+  e2e:
+    <<: *test
+    profiles: [browser]
+    build:
+      <<: *build
+      target: browser
+    security_opt: [no-new-privileges:true, 'seccomp=./docker/chromium-seccomp.json']
+    shm_size: 1gb
+    command: [sh, -ec, 'npm run db:migrate:local && npm run build && npm run check:bundle && exec npm run test:e2e']
+
+volumes:
+  dev-d1:

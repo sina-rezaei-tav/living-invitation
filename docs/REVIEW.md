@@ -28,8 +28,8 @@ Decision: APPROVE / REWORK / HOLD
 Scope explicitly approved for next phase:
 ```
 
-## Suggested local command contract (agent implements exact scripts in Phase 01)
-`npm ci`, `npm run dev`, `npm run db:migrate:local`, `npm run db:seed:local` (synthetic only), `npm run check`, `npm run lint`, `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`, `npm run build`, `npm run preview:worker`, `npm run verify` (document constituent commands). No script named `verify` may conceal skipped tests or deploy remotely. Use separate explicit owner commands for staging/production. Exact flags depend on pinned versions.
+## Local command contract
+Use the [Docker Compose workflow](../README.md#local-foundation). The resolver is explicit, normal builds use `npm ci`, and `bash scripts/phase01.sh` runs both mandatory disposable suites (`verify` and `e2e`) and checks development D1 persistence. Record the install, both migration runs, test counts, and screenshot path. Use separately approved owner commands for remote operations.
 
 ## Independent review prompt (after any implementation gate; read-only session)
 Read AGENTS.md, PRODUCT, ARCHITECTURE, REVIEW, STATUS and the phase acceptance criteria. Inspect the actual diff against the last owner-approved commit and relevant untouched code. Do not edit or commit. Prioritize correctness, security, race conditions, data leakage, false evidence and scope creep over style. For visual phases, inspect actual screenshots and responsive states; do not judge quality from component source alone. Give findings with severity, file:line, reproducible scenario, user impact and minimal correction. Separate verified observations from hypotheses and unexecuted tests. Check whether tests would fail on a broken implementation, not just whether they are green. Return APPROVE / REWORK / HOLD with reasons; the owner makes the final decision. If the baseline revision is unknown, say so and inspect available diff rather than guessing.

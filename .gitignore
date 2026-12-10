@@ -1,0 +1,12 @@
+/node_modules/
+/.svelte-kit/
+/.wrangler/
+/worker-configuration.d.ts
+/playwright-report/
+/test-results/
+/artifacts/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

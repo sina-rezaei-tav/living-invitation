@@ -2,6 +2,10 @@
 
 Recheck official docs for installed versions and live plan before deployment. No account or real application was provisioned during preparation of this kit.
 
+- Official Node image tag, platform manifests and digests: https://github.com/docker-library/repo-info/blob/master/repos/node/remote/24.24.0-bookworm-slim.md
+- npm bundled with Node 24.24.0: https://raw.githubusercontent.com/nodejs/node/v24.24.0/deps/npm/package.json
+- Playwright 1.65.1 browser revisions: https://raw.githubusercontent.com/microsoft/playwright/v1.65.1/packages/playwright-core/browsers.json
+- Playwright Docker and Chromium sandbox guidance: https://playwright.dev/docs/docker
 - Cloudflare SvelteKit deployment: https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/
 - D1 with SvelteKit: https://developers.cloudflare.com/d1/examples/d1-and-sveltekit/
 - Workers pricing (free requests/CPU, limits): https://developers.cloudflare.com/workers/platform/pricing/
