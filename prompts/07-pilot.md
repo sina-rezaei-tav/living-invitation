@@ -1,0 +1,7 @@
+# PHASE 07 ONLY — validation and decision, not more features
+
+Read all docs and latest owner deployment evidence. Do not deploy, change product or invent user metrics. Prepare and help interpret the 14-day experiment in docs/PRODUCT.md. Use actual owner-provided feedback only. A restricted pilot or local prototype is acceptable; clearly distinguish each. Do not contact people or send messages automatically.
+
+Deliver a small pilot script for five potential hosts and ten guests; ask them to create/publish and respond without guidance, time the workflow, record failure points and design preferences, ask if photos/Google sign-in are blockers and whether they would use it for an actual event. Avoid collecting unnecessary personal information; summarize anonymized observations. Include a short shareable message for the owner to send manually, with free pilot and data/expiry limitations. Never claim product-market fit from a tiny sample.
+
+Create/update a brief `docs/PILOT.md` with targets, actual numbers (unknown if not provided), feedback, 3 most important fixes and recommendation: CONTINUE / REVISE / ARCHIVE. Separate organic discovery over 30/60/90 days from immediate prototype usability. If there are no pilot results yet, provide the evaluation sheet and mark conclusion pending; no invented numbers. Propose the smallest next phase only, with reason and expected signal. Do not implement it until approved. Stop.

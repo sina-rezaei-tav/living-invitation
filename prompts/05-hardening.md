@@ -1,0 +1,11 @@
+# PHASE 05 ONLY — security, accessibility, performance, release review
+
+Read all rules/docs and verify Phase 04 approval. Do not add product features. Inspect current code and diff as a reviewer first. Reconcile PRODUCT/ARCHITECTURE/REVIEW requirements against implementation, preserving any PARTIAL or BLOCKED row. Prioritize user-visible correctness, data isolation, security and mobile usability over superficial coverage metrics.
+
+Tasks and gates:
+- Run full clean local verification, test migration from empty DB and compatible update, Worker preview, browser E2E, two-host isolation, guest write concurrency, expired/unpublished/direct endpoint checks, XSS/CSRF/CSV/ICS injection, request caps and invalid auth, rate-limit and Turnstile failure paths. Add regression tests for verified issues, then minimal corrections. Verify no fake/test identity or secrets in deploy artifacts. Do not auto-upgrade packages without reviewing impact.
+- Audit response data and headers (no-store/noindex/no-referrer, safe CSP, frame and MIME protections, session cookies); verify no unwanted external network calls, private URLs in metadata/logs, or public leakage after event. Implement deletion, documented retention/cleanup, abuse contact and owner-only takedown procedure where missing; dry-run local with synthetic data. Privacy/terms must accurately describe actual behavior, no invented legal compliance; owner to approve jurisdiction and support details before public launch.
+- Perform browser accessibility, reduced motion, narrow/long/RTL/keyboard checks; record actual screenshot paths. Measure guest bundle, first-party transfers and mobile lab performance with documented tool/profile. Fix major visual regressions; don't report theoretical scores as measurements. Local timing is not Worker CPU evidence. No external load test.
+- Document unresolved risks, dependencies, licenses, privacy/retention backup caveat and readiness: local demo vs restricted pilot vs public sign-up. If critical authz, security, cost or usability gate fails, mark HOLD/BLOCKED, don't recommend release.
+
+Provide a concise release checklist and evidence. Stop for an independent read-only review using docs/REVIEW.md. I decide which findings to fix before Phase 06.

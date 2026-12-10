@@ -1,0 +1,11 @@
+# PHASE 03 ONLY — real organizer vertical slice
+
+Read the permanent rules/docs and status; verify Phase 02 design approval. Turn the approved design into a real authenticated host flow: event list, create/edit, save draft, preview, publish/update, share, unpublish and delete. Use actual D1 and prepared SQL through narrow repositories. Preserve visual decisions and reuse the Phase 02 renderer. Keep the guest response feature for Phase 04 (no fake success UI; explicitly not available yet).
+
+Before implementation, write failing tests/reproductions for domain date validation, ownership, draft/published separation and optimistic conflicts. Confirm schema and atomic write approach with D1 capabilities. Keep exact date/time and limits in PRODUCT/ARCHITECTURE. Use bounded form inputs, safe public DTO, indexed lookups, random slug, no-store/noindex. Auth identity derived server-side; local tests may inject verified fixture identity only inside test harness. Do not expose a bypass. No cloud login or deployment.
+
+Acceptance criteria:
+- Authenticated host creates a real persisted draft, refreshes and resumes, previews current content, publishes valid event, copies share link and opens guest page in anonymous browser. A draft edit never changes live content until explicit publish; publish updates atomically; stale revisions fail recoverably. Unpublish/deletion revokes public access immediately. Test expiry and slug rotation if implemented.
+- Host A cannot access host B's events through any load/action by changing ids. Server rejects missing/invalid identity and invalid/malicious payload. Atomic max 3 events/account, including concurrent creates; no client-supplied owner.
+- Deadline/start/end, explicit IANA zone, invalid and ambiguous/nonexistent DST times, length and optional sections validated. New published event cannot be in past. No false save success, browser reload works, empty/error states useful. Public snapshot contains no auth or draft details; generic metadata, noindex/no-store.
+- Actual D1 integration tests (migrations applied from scratch), unit tests and browser flow with test harness identity; document real OAuth smoke pending if no credentials. Show screenshots of real editor and guest preview, note deviations from approved design. Update evidence/status. Stop for owner review.
